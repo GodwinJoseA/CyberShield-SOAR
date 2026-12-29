@@ -1,6 +1,6 @@
-# CyberShield SOC lab
+# CyberShield SOAR: automated alert triage
 
-A home lab that detects an SSH brute-force attack, checks the attacker's IP against threat intelligence and opens an alert for an analyst, with no manual step.
+A home SOC lab that detects an SSH brute-force attack, checks the attacker's IP against threat intelligence and opens an alert for an analyst, with no manual step.
 
 **Wazuh** (SIEM) → **Shuffle** (SOAR) → **AbuseIPDB + VirusTotal** (enrichment) → **TheHive** (alert management)
 
