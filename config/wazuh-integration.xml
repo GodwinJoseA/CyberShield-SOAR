@@ -1,0 +1,7 @@
+<!-- Goes inside <ossec_config> in /var/ossec/etc/ossec.conf, then restart wazuh-manager. -->
+<integration>
+  <name>shuffle</name>
+  <hook_url>https://shuffler.io/api/v1/hooks/YOUR_WEBHOOK_ID</hook_url>
+  <rule_id>5712,5760,5763,554</rule_id>
+  <alert_format>json</alert_format>
+</integration>

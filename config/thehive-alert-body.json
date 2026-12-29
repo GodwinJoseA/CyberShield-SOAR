@@ -1,0 +1,9 @@
+{
+  "type": "wazuh",
+  "source": "wazuh",
+  "sourceRef": "$exec.id",
+  "title": "Wazuh $exec.rule_id - $exec.title",
+  "description": "Rule: $exec.rule_id | Time: $exec.timestamp | Log: $exec.text",
+  "severity": 3,
+  "tags": ["wazuh", "cybershield"]
+}
