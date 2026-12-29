@@ -41,13 +41,26 @@ A private IP has no public reputation, so 0 is expected in the live test. I used
 
 </details>
 
-**3. Orchestration and enrichment.** Wazuh sends the alert to a Shuffle webhook. Shuffle looks up the source IP on AbuseIPDB and VirusTotal, using a runner inside the lab network so it can also reach TheHive. (Screenshot brightened for readability.)
+**3. Orchestration and enrichment.** Wazuh sends the alert to a Shuffle webhook. Shuffle looks up the source IP on AbuseIPDB and VirusTotal, using a runner inside the lab network so it can also reach TheHive. The three globe icons are the AbuseIPDB, VirusTotal and TheHive steps, in that order.
 
 ![Shuffle workflow](screenshots/05-shuffle-workflow.png)
 
-**4. Alert.** Shuffle creates a high-severity alert in TheHive. This screenshot is from before enrichment was added; the alert now also has an IP reputation section.
+**4. Alert.** Shuffle creates a high-severity alert in TheHive with the lookup results in its description.
 
-![TheHive alert](screenshots/07-thehive-alert-before-enrichment.png)
+Live attack from the lab's private IP:
+
+![Live TheHive alert with IP reputation, score 0](screenshots/07-live-alert-enriched.png)
+
+Simulated alert with a known bad public IP:
+
+![Simulated TheHive alert with IP reputation, score 100](screenshots/08-simulated-alert-enriched.png)
+
+<details>
+<summary>TheHive's 201 response for the live attack</summary>
+
+![Shuffle step showing status 201](screenshots/06-shuffle-201.png)
+
+</details>
 
 ## Lab setup
 
